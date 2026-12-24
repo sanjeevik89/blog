@@ -1,0 +1,49 @@
+<svg viewBox="0 0 760 410" role="img" aria-labelledby="mfa-title mfa-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="mfa-title">Serverless MCP server architecture on Azure Functions Flex Consumption</title>
+<desc id="mfa-desc">AI clients reach the MCP server through an enterprise AI gateway using OAuth. The server runs as a FastMCP application behind the Azure Functions custom handler on a Flex Consumption function app. It reads the module catalog from MongoDB Atlas, calls the search API with client credentials, takes secrets from Key Vault and sends one audit event per tool call through Application Insights and Event Hub to Splunk.</desc>
+<defs>
+<marker id="mfa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mfa-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead-accent" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="box" x="12" y="170" width="140" height="110" rx="10"/>
+<text class="label-title" x="82" y="198" text-anchor="middle">AI clients</text>
+<text class="label-muted" x="82" y="220" text-anchor="middle">Claude desktop</text>
+<text class="label-muted" x="82" y="238" text-anchor="middle">VS Code</text>
+<text class="label-muted" x="82" y="256" text-anchor="middle">custom agents</text>
+<rect class="box" x="176" y="190" width="124" height="70" rx="10"/>
+<text class="label-title" x="238" y="218" text-anchor="middle">AI gateway</text>
+<text class="label-muted" x="238" y="237" text-anchor="middle">OAuth · routing</text>
+<path class="edge-accent" d="M152 225H172" marker-end="url(#mfa-arrow-accent)"/>
+<rect class="zone" x="318" y="20" width="432" height="378" rx="12"/>
+<text class="zone-label" x="334" y="44">Azure · private endpoint · VNet integration</text>
+<rect class="box-accent" x="338" y="96" width="206" height="276" rx="12"/>
+<text class="label-title" x="441" y="122" text-anchor="middle">Function App</text>
+<text class="label-muted" x="441" y="140" text-anchor="middle">Flex Consumption · Python 3.12</text>
+<rect class="box" x="354" y="160" width="174" height="58" rx="9"/>
+<text class="label-title" x="441" y="185" text-anchor="middle">Functions host</text>
+<text class="label-muted" x="441" y="203" text-anchor="middle">custom handler · /api/*</text>
+<rect class="box" x="354" y="248" width="174" height="58" rx="9"/>
+<text class="label-title" x="441" y="273" text-anchor="middle">FastMCP server</text>
+<text class="label-muted" x="441" y="291" text-anchor="middle">uvicorn · stateless HTTP</text>
+<path class="edge" d="M441 218V244" marker-end="url(#mfa-arrow)"/>
+<text class="label-muted" x="441" y="336" text-anchor="middle">managed identity</text>
+<text class="label-muted" x="441" y="353" text-anchor="middle">always-ready instances</text>
+<path class="edge-accent" d="M300 225H350" marker-end="url(#mfa-arrow-accent)"/>
+<rect class="box" x="572" y="70" width="166" height="54" rx="9"/>
+<text class="label-title" x="655" y="93" text-anchor="middle">MongoDB Atlas</text>
+<text class="label-muted" x="655" y="111" text-anchor="middle">module catalog</text>
+<rect class="box" x="572" y="146" width="166" height="54" rx="9"/>
+<text class="label-title" x="655" y="169" text-anchor="middle">Search &amp; RAG API</text>
+<text class="label-muted" x="655" y="187" text-anchor="middle">client credentials</text>
+<rect class="box" x="572" y="222" width="166" height="54" rx="9"/>
+<text class="label-title" x="655" y="245" text-anchor="middle">Key Vault</text>
+<text class="label-muted" x="655" y="263" text-anchor="middle">secrets · certificate</text>
+<rect class="box" x="572" y="298" width="166" height="74" rx="9"/>
+<text class="label-title" x="655" y="321" text-anchor="middle">Telemetry</text>
+<text class="label-muted" x="655" y="339" text-anchor="middle">App Insights → Event Hub</text>
+<text class="label-muted" x="655" y="356" text-anchor="middle">→ Splunk</text>
+<path class="edge" d="M528 277H550V97H568" marker-end="url(#mfa-arrow)"/>
+<path class="edge" d="M550 173H568" marker-end="url(#mfa-arrow)"/>
+<path class="edge" d="M550 249H568" marker-end="url(#mfa-arrow)"/>
+<path class="edge" d="M550 277V335H568" marker-end="url(#mfa-arrow)"/>
+</svg>

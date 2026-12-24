@@ -1,0 +1,42 @@
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="scf-title scf-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="scf-title">Semantic cache request flow</title>
+<desc id="scf-desc">A question is embedded once. The cache is checked first, by exact text and then by vector similarity with guards. On a hit the stored answer is returned. On a miss the API retrieves context, asks the LLM for an answer, returns it and saves the question and answer to the cache.</desc>
+<defs>
+<marker id="scf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker>
+<marker id="scf-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead-accent" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="box" x="16" y="40" width="124" height="64" rx="10"/>
+<text class="label-title" x="78" y="68" text-anchor="middle">Question</text>
+<text class="label-muted" x="78" y="86" text-anchor="middle">POST /generate</text>
+<rect class="box" x="166" y="40" width="144" height="64" rx="10"/>
+<text class="label-title" x="238" y="68" text-anchor="middle">Embed question</text>
+<text class="label-muted" x="238" y="86" text-anchor="middle">1 embedding call</text>
+<rect class="box-accent" x="336" y="32" width="208" height="80" rx="10"/>
+<text class="label-title" x="440" y="58" text-anchor="middle">Cache lookup</text>
+<text class="label-muted" x="440" y="77" text-anchor="middle">exact text, then $vectorSearch</text>
+<text class="label-muted" x="440" y="94" text-anchor="middle">score ≥ 0.97 + guards</text>
+<rect class="box" x="590" y="40" width="154" height="64" rx="10"/>
+<text class="label-title" x="667" y="68" text-anchor="middle">Answer + sources</text>
+<text class="label-muted" x="667" y="86" text-anchor="middle">"cache": "hit" | "miss"</text>
+<path class="edge" d="M140 72H162" marker-end="url(#scf-arrow)"/>
+<path class="edge" d="M310 72H332" marker-end="url(#scf-arrow)"/>
+<path class="edge-accent" d="M544 72H586" marker-end="url(#scf-arrow-accent)"/>
+<text class="label-muted" x="565" y="62" text-anchor="middle">hit</text>
+<rect class="box" x="166" y="196" width="144" height="64" rx="10"/>
+<text class="label-title" x="238" y="223" text-anchor="middle">summaries</text>
+<text class="label-muted" x="238" y="241" text-anchor="middle">cache collection</text>
+<rect class="box" x="336" y="196" width="208" height="64" rx="10"/>
+<text class="label-title" x="440" y="223" text-anchor="middle">Retrieve context</text>
+<text class="label-muted" x="440" y="241" text-anchor="middle">top 10 pages · $vectorSearch</text>
+<rect class="box" x="590" y="196" width="154" height="64" rx="10"/>
+<text class="label-title" x="667" y="223" text-anchor="middle">Generate answer</text>
+<text class="label-muted" x="667" y="241" text-anchor="middle">chat completion</text>
+<path class="edge" d="M440 112V192" marker-end="url(#scf-arrow)"/>
+<text class="label-muted" x="452" y="158">miss</text>
+<path class="edge" d="M544 228H586" marker-end="url(#scf-arrow)"/>
+<path class="edge" d="M667 196V108" marker-end="url(#scf-arrow)"/>
+<path class="edge edge-dashed" d="M238 196V150H370V116" marker-end="url(#scf-arrow)"/>
+<text class="label-muted" x="246" y="142">read</text>
+<path class="edge edge-dashed" d="M667 260V300H238V264" marker-end="url(#scf-arrow)"/>
+<text class="label-muted" x="452" y="318" text-anchor="middle">save question, answer and sources</text>
+</svg>
