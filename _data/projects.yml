@@ -13,7 +13,7 @@
     fuzzy search, live updates, quoted replies, media downloads and themes.
   tech: [Go, Bubble Tea, whatsmeow, SQLite]
   post: /watui-whatsapp-in-the-terminal/
-  # repo: add https://github.com/sanjeevik89/watui once the repository is public
+  repo: https://github.com/sanjeevik89/watui
 
 - name: PDF Ops API
   description: >-

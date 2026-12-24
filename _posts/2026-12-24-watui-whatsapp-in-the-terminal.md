@@ -92,4 +92,4 @@ A **mock bridge** serves the same API with 15 made-up chats, auto-replies and ra
 - **Design from a reference, not an adjective.** "Make it professional" gave me generic; "like wa-tui" gave me what I wanted.
 
 {: .callout}
-WaTUI is an unofficial client, not affiliated with WhatsApp, and unofficial clients can break WhatsApp's terms, so use one at your own risk. Its features and look follow [wa-tui](https://github.com/gtchakama/wa-tui) (ISC). The source isn't public yet.
+WaTUI is an unofficial client, not affiliated with WhatsApp, and unofficial clients can break WhatsApp's terms, so use one at your own risk. Its features and look follow [wa-tui](https://github.com/gtchakama/wa-tui) (ISC). The source is on GitHub at [sanjeevik89/watui](https://github.com/sanjeevik89/watui) under the MIT licence.
