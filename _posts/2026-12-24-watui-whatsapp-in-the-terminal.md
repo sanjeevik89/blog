@@ -1,15 +1,15 @@
 ---
-title: "WaTUI: shipping a WhatsApp client for the terminal in a day with Claude Code"
+title: "WaTUI: a WhatsApp client for the terminal, built for a sluggish Chromebook"
 date: 2026-12-24 20:30:00 +0530
-description: How I took WaTUI, my Go terminal client for WhatsApp, from a stalled side project to v0.7.0 in one day with Claude Code. Covers the architecture, the bugs that only showed up on real devices, and what worked when pairing with an AI coding agent.
-tags: [Go, TUI, WhatsApp, Claude Code, AI-assisted development]
+description: WhatsApp Web became too sluggish to use on my Chromebook, so I built WaTUI, a WhatsApp client for the terminal in Go. Covers the architecture, the day that took it to v0.7.0, the bugs that only showed up on real devices, and testing it all against a mock bridge.
+tags: [Go, TUI, WhatsApp, Chromebook]
 ---
 
-**WaTUI** is a WhatsApp client for the terminal, written in Go. I started it in January 2026, and within two weeks it had a Bubble Tea interface, QR-code login and a first UI. Then it sat untouched for ten months.
+WhatsApp Web had become so sluggish on my Chromebook that it was hard to use. A terminal is about the lightest thing a Chromebook can run, so I built a WhatsApp client for it: **WaTUI**, written in Go.
 
-On 24 December I picked it up again with [Claude Code](https://claude.com/claude-code), with one request: port the best features of [gtchakama/wa-tui](https://github.com/gtchakama/wa-tui), a terminal WhatsApp client written in Node.js, into my Go project. About thirteen hours, roughly 33 prompts, five pull requests and seven release candidates later, **v0.7.0** was out.
+I started it in January 2026, and within two weeks it had a Bubble Tea interface, QR-code login and a first UI. Then it sat untouched for ten months. On 24 December I picked it up again with one goal: bring over the best features of [gtchakama/wa-tui](https://github.com/gtchakama/wa-tui), a terminal WhatsApp client written in Node.js. By the end of that day, after five pull requests and seven release candidates, **v0.7.0** was out.
 
-This post covers how WaTUI is built, the bugs that only showed up on real devices, and what I learned about working with an AI coding agent on a real project.
+This post covers how WaTUI is built, the bugs that only showed up on real devices, and how a mock bridge made it testable without touching WhatsApp.
 
 <figure>
   <img src="{{ '/assets/img/watui/chat.png' | relative_url }}" width="1054" height="610" alt="WaTUI in a terminal: a chat list on the left, an open direct chat in the middle and a meta pane on the right, in blue on a dark background">
@@ -30,7 +30,7 @@ This post covers how WaTUI is built, the bugs that only showed up on real device
 - **Writing:** quoted replies, per-chat drafts and read receipts.
 - **Media:** photos, videos, voice notes and documents appear as cards; `d` downloads one and `Ctrl+O` opens it.
 - **Seven colour palettes**, including a light one, previewed live.
-- **Runs anywhere Go does**, from a Mac to a Chromebook's Linux terminal, at any size from 60×18 up.
+- **Runs anywhere Go does**, from a Chromebook's Linux terminal to a Mac, at any size from 60×18 up.
 
 <figure>
   <img src="{{ '/assets/img/watui/search.png' | relative_url }}" width="1054" height="610" loading="lazy" alt="WaTUI's search box over the chat view, listing matching chats and matching messages in separate sections">
@@ -82,11 +82,11 @@ Both modules use **pure-Go SQLite** ([modernc.org/sqlite](https://pkg.go.dev/mod
 
 Then `v0.7.0`, tagged from `main`.
 
-The rhythm that made this work: **Claude Code built and verified; I tested on real devices.** Every change went out as a pre-release tag (`v0.7.0-rc.N`). A release workflow built static arm64 and armv7 binaries, wrote checksums and attached them to a GitHub pre-release. I installed the build on my Chromebook, used it on my own account, and reported back in a sentence or two. Only then did a pull request merge.
+The rhythm that made this work was **release candidates on the real device**. Every change went out as a pre-release tag (`v0.7.0-rc.N`). A release workflow built static arm64 and armv7 binaries, wrote checksums and attached them to a GitHub pre-release. I installed each build on my Chromebook and used it on my own account. Only then did a pull request merge.
 
 ### Porting, not transplanting
 
-wa-tui is a Node.js app built on neo-blessed and whatsapp-web.js, which drives a headless Chrome. Claude Code cloned it into a scratch folder, read its roughly 7,000 lines without running any of its code, and rewrote the features in Go against WaTUI's own bridge API. The bridge gained what those features needed: chats ordered by recency with unread counts, message IDs and media fields, an updates feed, mark-as-read and quoted replies. WaTUI's colour palettes, and later its look, follow wa-tui (ISC licence), with credit in the README and the code.
+wa-tui is a Node.js app built on neo-blessed and whatsapp-web.js, which drives a headless Chrome. That's exactly the kind of weight I was trying to get away from. So wa-tui was read, not run: its roughly 7,000 lines were studied, and the features rewritten in Go against WaTUI's own bridge API. The bridge gained what those features needed: chats ordered by recency with unread counts, message IDs and media fields, an updates feed, mark-as-read and quoted replies. WaTUI's colour palettes, and later its look, follow wa-tui (ISC licence), with credit in the README and the code.
 
 Two features were left out on purpose:
 
@@ -94,6 +94,14 @@ Two features were left out on purpose:
 - **wa-tui's Chrome installer**, because WaTUI doesn't use a browser.
 
 Reading the code closely also turned up bugs that had been there since January. The app's entry point had never been committed, because a bare `watui` line in `.gitignore` also matched `cmd/watui/`. Pressing `q` quit the app while you were typing. The second page of chats opened the wrong chat. `/api/chats` returned 20 chats in random order. And three tests were already failing.
+
+### Design from a reference, not an adjective
+
+The first redesign aimed at "professional" and came out competent but generic. The second simply followed wa-tui's look: single-line bordered panes with the pane name in the top edge, foreground-only colours on the terminal's own background, and one line of `[Key]: Action` hints at the bottom. That was the look I wanted. A concrete reference beats an adjective.
+
+### A stacked-PR gotcha
+
+PR #3 was stacked on PR #2's branch. When #2 merged, GitHub didn't retarget #3 to `main`, so merging #3 put it into #2's branch instead, and #4 had to carry it into `main`. With stacked pull requests, merge the lower one first, then retarget the upper one (`gh pr edit <number> --base main`) before merging it.
 
 ## The bugs worth writing up
 
@@ -155,11 +163,11 @@ The fix resolves names when they're **read**, not when they're stored. It tries 
 
 ### The screen that smashed itself
 
-"The UI is getting smashed when I scroll using j/k" was my report from the Chromebook. Moving through chats bent the borders and shifted every row below a certain line.
+On the Chromebook, scrolling through chats with `j`/`k` smashed the screen: borders bent and every row below a certain line shifted down.
 
 The cause: **terminals disagree about how wide some characters are.** Skin-tone emoji, keycaps, flags, emoji families and Indic vowel signs can be drawn a cell wider or narrower than the layout counted ([Unicode UAX #11](https://www.unicode.org/reports/tr11/) leaves plenty of room for disagreement). A line one cell too wide wraps, and every row after it moves down.
 
-The first fix measured more carefully, per code point, and clamped long lines. It wasn't enough, because there's always another terminal that measures differently. So I asked Claude Code to think out of the box, and the second fix stopped depending on the terminal agreeing at all:
+The first fix measured more carefully, per code point, and clamped long lines. It wasn't enough, because there's always another terminal that measures differently. The second fix took a different approach and stopped depending on the terminal agreeing at all:
 
 1. **Turn off auto-wrap** (DECAWM) while WaTUI runs, and leave the last column empty, so an over-wide line is clipped instead of wrapping onto the next row:
 
@@ -218,14 +226,14 @@ With the mock in place, the suite grew from 27 test functions to 141, about 4,00
 
 - **UI flows against the mock**, through the real HTTP client: sending a reply, receiving an auto-reply by polling, marking a chat read, a live message arriving in another chat, and a download.
 - **Layout invariants at five sizes**, from 60×18 to 160×48: every frame exactly fills the terminal, and no line is wider than it.
-- **Snapshot rendering:** a test writes each screen as ANSI frames, a small script turns them into HTML, and a headless browser renders PNGs. Claude Code reviewed its own screenshots and fixed what it saw, such as heavy avatar blocks and weak light-theme colours.
+- **Snapshot rendering:** a test writes each screen as ANSI frames, a small script turns them into HTML, and a headless browser renders PNGs. Reviewing those images caught what assertions can't, such as heavy avatar blocks and weak light-theme colours.
 
-Beyond the test suite, it checked changes the way I would have:
+Beyond the test suite, changes were checked end to end:
 
 - running the **real binary in a pseudo-terminal** against the mock and checking keys and screens;
-- running the **arm64 build in an emulated arm64 container** (Podman), the closest stand-in for my Chromebook;
+- running the **arm64 build in an emulated arm64 container** (Podman), the closest stand-in for the Chromebook before a release candidate reached it;
 - reproducing the rendering bug in a **terminal emulator library** (pyte);
-- and, for a flaky login bug, a **mutation check**. A value receiver silently dropped the login start time, so the app sometimes fell back to the login screen. After the fix, it re-introduced the bug to confirm the new regression test fails. The flaky test went from passing about half its runs to 8 out of 8.
+- and, for a flaky login bug, a **mutation check**. A value receiver silently dropped the login start time, so the app sometimes fell back to the login screen. After the fix, re-introducing the bug confirmed that the new regression test fails. The flaky test went from passing about half its runs to 8 out of 8.
 
 CI runs `go vet`, the tests and a build for both modules on Ubuntu and macOS, plus a Linux ARM build. Pushing a tag runs the release workflow.
 
@@ -234,35 +242,18 @@ CI runs `go vet`, the tests and a build for both modules on Ubuntu and macOS, pl
   <figcaption>Seven palettes, previewed live. The choice is saved in <code>~/.watui/settings.json</code>.</figcaption>
 </figure>
 
-## Working with Claude Code
-
-The whole day ran in a single Claude Code session: about 33 prompts, most of them a sentence long, over roughly 13 hours, of which the model was working for about four and a half. A few things made the difference.
-
-**Concrete references beat adjectives.** "The UI is still lackluster. Can you redo the UI completely and make it professional" got a competent, generic redesign that I didn't love. "Try to mimic the UI in wa-tui as much as possible" got the look I wanted. Point at the thing you want.
-
-**Ask for a different approach, not a harder push.** The first emoji fix measured characters more carefully. Asking it to "think out of the box" produced the fix that worked: stop relying on the terminal to agree.
-
-**Run independent work in parallel.** The wa-tui look and the contact-names fix touched different code, so I asked for them in two worktrees at once. Two sub-agents worked in separate git worktrees on their own branches. The main session then verified each branch, trial-merged them and opened one combined pull request.
-
-**Keep a human gate on anything outward-facing.** I have a standing rule: no pull request without my explicit go-ahead. Claude Code asked before every pull request, tag and merge, and I did all the real-device testing myself.
-
-It wasn't flawless:
-
-- It told me GitHub would retarget a stacked pull request to `main` when the one below it merged. It didn't: #3 merged into #2's branch, and #4 had to carry it into `main`. Merge the lower PR first, then retarget the upper one (`gh pr edit <number> --base main`) before merging it.
-- The first release candidate shipped with a ten-month-old whatsmeow, which is what surfaced the 405.
-- The stall fix was pushed to #5's branch after I had already merged #5, so it needed a pull request of its own.
-
 ## Lessons learned
 
-1. **Split the protocol from the UI.** A UI that only makes short HTTP calls can't be frozen by the protocol, and mocking the other side becomes easy.
-2. **Build the mock early.** It paid for itself in tests, demos, screenshots and shareable data within the hour.
-3. **Ship release candidates to the real device.** Emulators and containers caught a lot; my Chromebook caught the rest.
-4. **Assume terminals disagree.** Design rendering so that a wrong width can't spread.
-5. **Treat protocol libraries as perishable.** Stale client versions break logins, so detect it and recover.
-6. **Never block the event pipeline.** One slow network call in a sequential handler stalls everything behind it.
-7. **Don't strip what you don't understand.** The "noise" in that URL was its signature.
-8. **Sanitise everything you draw.** Chat text is untrusted input to your terminal.
-9. **With an AI agent, be specific and ask for evidence.** Reference designs, real logs and verification it can show you beat adjectives every time.
+1. **When an app is too heavy for your device, the terminal is a great escape hatch.** A terminal client brought WhatsApp back to a laptop where the web app had become too slow to use.
+2. **Split the protocol from the UI.** A UI that only makes short HTTP calls can't be frozen by the protocol, and mocking the other side becomes easy.
+3. **Build the mock early.** It paid for itself in tests, demos, screenshots and shareable data within the hour.
+4. **Ship release candidates to the real device.** Emulators and containers caught a lot; the Chromebook caught the rest.
+5. **Assume terminals disagree.** Design rendering so that a wrong width can't spread.
+6. **Treat protocol libraries as perishable.** Stale client versions break logins, so detect it and recover.
+7. **Never block the event pipeline.** One slow network call in a sequential handler stalls everything behind it.
+8. **Don't strip what you don't understand.** The "noise" in that URL was its signature.
+9. **Sanitise everything you draw.** Chat text is untrusted input to your terminal.
+10. **Design from a reference, not an adjective.** "Professional" produced generic; "like wa-tui" produced what I wanted.
 
 ## Credits and further reading
 

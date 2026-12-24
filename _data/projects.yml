@@ -8,9 +8,9 @@
 
 - name: WaTUI
   description: >-
-    WhatsApp in the terminal: a keyboard-first Go client over a local bridge
-    built on whatsmeow, with fuzzy search, live updates, quoted replies, media
-    downloads, desktop notifications and seven colour palettes.
+    WhatsApp in the terminal, built when WhatsApp Web became too sluggish on my
+    Chromebook: a keyboard-first Go client over a local whatsmeow bridge, with
+    fuzzy search, live updates, quoted replies, media downloads and themes.
   tech: [Go, Bubble Tea, whatsmeow, SQLite]
   post: /watui-whatsapp-in-the-terminal/
   # repo: add https://github.com/sanjeevik89/watui once the repository is public
