@@ -593,6 +593,14 @@ p {
   margin-bottom: 0;
 }
 
+.about-hobbies {
+  margin-top: 32px;
+}
+
+.about-hobbies .chip {
+  background: var(--surface);
+}
+
 .skill-groups {
   display: grid;
   gap: 24px;
@@ -678,6 +686,29 @@ p {
   color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.45;
+}
+
+/* One highlight: a compact badge instead of a mostly empty strip */
+.highlights-single {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.highlights-single .highlight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 28px;
+}
+
+.highlights-single .highlight-value {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.highlights-single .highlight-label {
+  max-width: 30ch;
 }
 
 @media (max-width: 860px) {

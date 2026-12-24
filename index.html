@@ -37,7 +37,7 @@ layout: default
 
   {% if site.data.highlights.size > 0 %}
   <div class="container">
-    <ul class="highlights" aria-label="Highlights">
+    <ul class="highlights{% if site.data.highlights.size == 1 %} highlights-single{% endif %}" aria-label="Highlights">
       {% for h in site.data.highlights %}
       <li class="highlight">
         <span class="highlight-value">{{ h.value }}</span>
@@ -73,11 +73,19 @@ layout: default
         </p>
         <p>
           Above all, I'm a problem solver. Whether it's tracing an LLM gateway
-          failure to its root cause or cutting an agent's input tokens by 96%,
+          failure to its root cause or making an LLM agent cheaper to run,
           I like to understand the problem first, fix it properly, and leave
           behind the tests and standards that keep it fixed.
         </p>
       </div>
+      {% if site.data.hobbies.size > 0 %}
+      <div class="about-hobbies">
+        <h3 class="skill-group-title">Off the clock</h3>
+        <ul class="chips" aria-label="Hobbies">
+          {% for hobby in site.data.hobbies %}<li class="chip">{{ hobby }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
     </div>
     <div class="skill-groups" aria-label="Skills">
       {% for group in site.data.skills %}
