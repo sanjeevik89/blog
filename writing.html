@@ -1,0 +1,22 @@
+---
+layout: page
+title: Writing
+permalink: /writing/
+description: Engineering notes and write-ups by Sanjeevi Kumar, from identity integration to everyday DevOps snippets.
+intro: Notes and write-ups on problems I've worked through, from identity integration to everyday DevOps snippets.
+---
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in posts_by_year %}
+<section class="list-group" aria-labelledby="year-{{ year.name }}">
+  <h2 id="year-{{ year.name }}" class="list-group-title">{{ year.name }}</h2>
+  <ul class="post-list">
+    {% for post in year.items %}{% include post-item.html post=post %}{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<p class="page-aside">
+  <a href="{{ '/tags/' | relative_url }}">Browse by tag</a>
+  <span aria-hidden="true">&middot;</span>
+  <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %} Subscribe via RSS</a>
+</p>

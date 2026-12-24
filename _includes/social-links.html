@@ -1,0 +1,22 @@
+{%- comment -%}
+  Renders <li> items for every URL in site.social.links, picking the icon by domain.
+  Parameters: email=true adds a mailto link, rss=true adds the feed link.
+{%- endcomment -%}
+{%- for link in site.social.links -%}
+  {%- if link contains 'github.com' -%}
+    {%- assign icon = 'github' -%}{%- assign label = 'GitHub' -%}
+  {%- elsif link contains 'linkedin.com' -%}
+    {%- assign icon = 'linkedin' -%}{%- assign label = 'LinkedIn' -%}
+  {%- elsif link contains 'mastodon' -%}
+    {%- assign icon = 'mastodon' -%}{%- assign label = 'Mastodon' -%}
+  {%- else -%}
+    {%- assign icon = 'external' -%}{%- assign label = link | remove: 'https://' | remove: 'http://' -%}
+  {%- endif %}
+<li><a href="{{ link }}" rel="me noopener" aria-label="{{ label }}" title="{{ label }}">{% include icon.html name=icon %}</a></li>
+{%- endfor -%}
+{%- if include.email and site.author.email %}
+<li><a href="mailto:{{ site.author.email }}" aria-label="Email" title="Email">{% include icon.html name="email" %}</a></li>
+{%- endif -%}
+{%- if include.rss %}
+<li><a href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a></li>
+{%- endif -%}

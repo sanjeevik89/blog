@@ -1,32 +1,64 @@
 ---
-layout: main
+layout: default
 ---
-<article class="article-page">
-  <div class="page-content">
-    {% if page.img %}
-    <div class="page-cover-image">
-      <figure>
-        <img class="page-image" src={{ "/assets/img/" | relative_url| append : page.img}} alt="{{page.title}}">
-        {% if page.fig-caption %}
-          <figcaption>{{page.fig-caption}}</figcaption>
-        {% endif %}
-      </figure>
-    </div> <!-- End Page Cover Image -->
-    {% else %}
-    {% endif %}
-    <div class="wrap-content">
-      <header class="header-page">
-        <h1 class="page-title">{{page.title}}</h1>
-        <div class="page-date"><span>{{page.date | date: '%Y, %b %d'}}&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
-      </header>
-      {{content | markdownify}}
-      <div class="page-footer">
-        <div class="page-tag">
-          {% for tag in page.tags %}
-            <a href="{{site.relative_url}}/tags#{{tag}}" class="tag">&#35; {{ tag }}</a>
-          {% endfor %}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<article class="post">
+  <div class="container container-narrow">
+    <a class="back-link" href="{{ '/writing/' | relative_url }}">{% include icon.html name="arrow-left" %} All writing</a>
+    <header class="post-header">
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{{ minutes }} min read</span>
+      </p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
+      {% if page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Tags">
+        {% for tag in page.tags %}<li><a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </header>
+  </div>
+
+  {% if page.image %}
+  <figure class="post-cover">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+    {% if page.fig-caption %}<figcaption>{{ page.fig-caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="container container-narrow">
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <footer class="post-footer">
+      <div class="author-card">
+        <img src="{{ site.author.avatar | relative_url }}" alt="" width="56" height="56" loading="lazy">
+        <div>
+          <p class="author-card-name">Written by {{ site.author.name }}</p>
+          <p class="author-card-bio">{{ site.tagline }}. <a href="{{ '/#contact' | relative_url }}">Get in touch</a>.</p>
         </div>
       </div>
-    </div> <!-- End Wrap Content -->
-  </div> <!-- End Page Content -->
-</article> <!-- End Article Page -->
+
+      {% if page.previous or page.next %}
+      <nav class="post-nav" aria-label="More posts">
+        {% if page.previous %}
+        <a class="post-nav-prev" href="{{ page.previous.url | relative_url }}">
+          <span class="post-nav-label">{% include icon.html name="arrow-left" %} Older</span>
+          <span class="post-nav-title">{{ page.previous.title }}</span>
+        </a>
+        {% endif %}
+        {% if page.next %}
+        <a class="post-nav-next" href="{{ page.next.url | relative_url }}">
+          <span class="post-nav-label">Newer {% include icon.html name="arrow-right" %}</span>
+          <span class="post-nav-title">{{ page.next.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </footer>
+  </div>
+</article>

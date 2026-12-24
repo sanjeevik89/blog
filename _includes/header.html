@@ -1,0 +1,24 @@
+{%- assign name_parts = site.author.name | split: ' ' -%}
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">{{ name_parts.first | slice: 0 }}{{ name_parts.last | slice: 0 }}</span>
+      <span class="brand-name">{{ site.author.name }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul id="nav-links" class="nav-links">
+        <li><a href="{{ '/#about' | relative_url }}">About</a></li>
+        <li><a href="{{ '/#projects' | relative_url }}">Projects</a></li>
+        <li><a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' or page.layout == 'post' or page.url == '/tags/' %} aria-current="page"{% endif %}>Writing</a></li>
+        <li><a href="{{ '/#contact' | relative_url }}">Contact</a></li>
+      </ul>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>

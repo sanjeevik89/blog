@@ -12,13 +12,8 @@
             "ppa": "false"
         }
 	},
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [
-	// 	// Jekyll server
-	// 	4000,
-	// 	// Live reload server
-	// 	35729
-	// ],
+	// Jekyll server and live reload: run `bundle exec jekyll serve --livereload`
+	"forwardPorts": [4000, 35729],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
 	"postCreateCommand": "sh /usr/local/post-create.sh",
