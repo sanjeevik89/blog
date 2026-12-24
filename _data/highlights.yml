@@ -1,10 +1,10 @@
-# Headline cards shown under the hero, in this order (up to four). A single
-# entry is shown as one compact badge.
+# Headline cards shown under the hero, in this order (up to four). Each label
+# reads on from its value. A single entry is shown as one compact badge.
 - value: 15+ yrs
-  label: building software across healthcare and financial services
-- value: Badminton
-  label: on the court, off the clock
-- value: Snooker
-  label: at the table, off the clock
-- value: "4"
-  label: "languages: fluent in Tamil and English; I understand Hindi and know basic German"
+  label: of work experience across healthcare and financial services
+- value: Sports
+  label: "enthusiast: badminton and snooker"
+- value: Community
+  label: "worker: treasurer of a large housing community"
+- value: Languages
+  label: "known: fluent in Tamil and English; I understand Hindi and know basic German"
