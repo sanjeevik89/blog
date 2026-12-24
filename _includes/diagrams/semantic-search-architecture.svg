@@ -1,6 +1,6 @@
 <svg viewBox="0 0 760 470" role="img" aria-labelledby="ssa-title ssa-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="ssa-title">Semantic search architecture</title>
-<desc id="ssa-desc">An event-driven ingestion pipeline turns the docs site export into enriched, embedded documents in MongoDB Atlas. A serverless search and RAG API serves the docs site, the MCP server and a code agent, using Azure OpenAI for embeddings and answers and MongoDB Atlas for retrieval and the semantic cache.</desc>
+<desc id="ssa-desc">An event-driven ingestion pipeline turns the docs site export into enriched, embedded documents in MongoDB Atlas. A serverless search and RAG API serves the docs site, the MCP server and a coding agent, using Azure OpenAI for embeddings and answers and MongoDB Atlas for retrieval and the semantic cache.</desc>
 <defs>
 <marker id="ssa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker>
 <marker id="ssa-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead-accent" d="M0 0L10 5L0 10z"/></marker>
@@ -38,7 +38,7 @@
 <rect class="box" x="26" y="350" width="170" height="74" rx="10"/>
 <text class="label-title" x="111" y="376" text-anchor="middle">Clients</text>
 <text class="label-muted" x="111" y="394" text-anchor="middle">docs site · MCP server</text>
-<text class="label-muted" x="111" y="410" text-anchor="middle">code agent</text>
+<text class="label-muted" x="111" y="410" text-anchor="middle">coding agent</text>
 <rect class="box" x="334" y="350" width="190" height="74" rx="10"/>
 <text class="label-title" x="429" y="376" text-anchor="middle">Search &amp; RAG API</text>
 <text class="label-muted" x="429" y="394" text-anchor="middle">Azure Functions · Python</text>
