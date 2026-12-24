@@ -593,14 +593,6 @@ p {
   margin-bottom: 0;
 }
 
-.about-hobbies {
-  margin-top: 32px;
-}
-
-.about-hobbies .chip {
-  background: var(--surface);
-}
-
 .skill-groups {
   display: grid;
   gap: 24px;
@@ -731,6 +723,12 @@ p {
 
   .highlight-value {
     font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .highlight-value {
+    font-size: 1.35rem;
   }
 }
 

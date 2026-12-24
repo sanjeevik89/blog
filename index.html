@@ -78,14 +78,6 @@ layout: default
           behind the tests and standards that keep it fixed.
         </p>
       </div>
-      {% if site.data.hobbies.size > 0 %}
-      <div class="about-hobbies">
-        <h3 class="skill-group-title">Off the clock</h3>
-        <ul class="chips" aria-label="Hobbies">
-          {% for hobby in site.data.hobbies %}<li class="chip">{{ hobby }}</li>{% endfor %}
-        </ul>
-      </div>
-      {% endif %}
     </div>
     <div class="skill-groups" aria-label="Skills">
       {% for group in site.data.skills %}
