@@ -2,11 +2,12 @@
 # Site identity
 # ---------------------------------------------------------------------------
 title: Sanjeevi Kumar
-tagline: Full-stack developer & DevOps engineer
+tagline: Senior Software Architect · AI & LLM Engineering
 description: >-
-  Portfolio and engineering notes of Sanjeevi Kumar, a full-stack developer
-  working with Angular, Python and MongoDB, with hands-on DevOps, middleware
-  and Unix shell experience.
+  Sanjeevi Kumar is a Senior Software Architect who leads generative AI
+  engineering: RAG and hybrid search, LLM agents, Model Context Protocol
+  servers and LLM evaluation, with 15 years in software across healthcare
+  and financial services.
 lang: en
 
 # The site is served from https://sanjeevik89.github.io/blog/
@@ -24,8 +25,9 @@ author:
   avatar: /assets/img/sanjeevi_400x400.jpg
   email: sanjeevik89@gmail.com
   bio: >-
-    Full-stack developer working across Angular, Python and MongoDB, with a
-    strong DevOps, middleware and Unix shell background. Always learning.
+    Senior Software Architect leading generative AI engineering: RAG, AI
+    agents, MCP and LLM evaluation on secure cloud platforms. A problem solver
+    at heart.
 
 # Profile links. Shown as icons in the header, hero and footer, and published
 # as `sameAs` structured data for search engines. Icons are picked by domain

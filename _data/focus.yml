@@ -1,0 +1,24 @@
+# "What I do" cards on the home page.
+- title: RAG & hybrid search
+  description: >-
+    Event-driven embedding pipelines feeding vector search, and search APIs
+    that fuse vector and full-text results and ground answers in cited sources.
+  tech: [Embeddings, Vector search, FastAPI]
+
+- title: AI agents & MCP
+  description: >-
+    Model Context Protocol servers and tool-use agents that check their work
+    against real tool results, not model claims.
+  tech: [Claude, LangGraph, FastMCP, Go]
+
+- title: LLM evaluation
+  description: >-
+    Golden sets, ranking metrics and groundedness checks with release
+    thresholds, so model or content changes cannot silently degrade quality.
+  tech: [Hit@k, MRR, nDCG, LLM-as-judge]
+
+- title: Secure AI platforms
+  description: >-
+    Cloud foundations in Terraform, identity-first security, model output
+    treated as untrusted input, and end-to-end telemetry.
+  tech: [Azure, AWS, Terraform, OpenTelemetry]

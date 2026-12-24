@@ -1,16 +1,84 @@
 # Work history shown as a timeline on the home page, most recent first.
-# The "Experience" section stays hidden until this list has at least one entry.
-#
-# Example entry (remove the leading "# " to use it):
-#
-# - role: Senior Software Engineer
-#   company: Example Corp
-#   url: https://example.com
-#   start: 2021
-#   end: Present
-#   summary: >-
-#     One or two sentences on the scope of the role and the impact you had.
-#   highlights:
-#     - Built X that did Y for Z users
-#     - Led the migration from A to B
-[]
+# The "Experience" section stays hidden while this list is empty.
+#   role, company, start, end, location: shown in the card header
+#   client: optional line under the company
+#   summary: optional one-line description of the role
+#   highlights: bullet points (keep each to one or two lines)
+
+- role: Senior Software Architect — AI Engineering Lead
+  company: Global healthcare company
+  start: Nov 2023
+  end: Present
+  location: Chennai, India
+  summary: >-
+    Lead the AI engineering team that owns every AI service in an enterprise
+    cloud platform-engineering program, while remaining a primary contributor
+    to its production code.
+  highlights:
+    - >-
+      Architected the program's RAG knowledge platform on Azure: an event-driven
+      embedding and LLM-enrichment pipeline feeding MongoDB Atlas Vector Search,
+      behind a FastAPI search and RAG API with vector, fuzzy and hybrid modes.
+    - >-
+      Primary author of the program's MCP server (92 releases), published in the
+      enterprise MCP registry and used org-wide from Claude, VS Code and custom
+      agents.
+    - >-
+      Built a Claude tool-use agent in Go that validates and auto-corrects
+      generated Terraform, and cut its full-price input tokens by 96% with
+      prompt-prefix caching.
+    - >-
+      Built retrieval evaluation into the codebase and authored the RAG
+      evaluation framework: Hit@k, MRR, nDCG, citation precision and LLM-judged
+      groundedness, with release thresholds.
+    - >-
+      Created a LangGraph multi-agent coding service behind an enterprise
+      cloud-migration assistant, with OAuth, lifecycle events and dev→qa→prd
+      promotion.
+    - >-
+      Lead design and code review across 10+ repositories and set the team's
+      standards: spec-driven development, an 80% coverage gate and security
+      scanning.
+
+- role: Principal Software Engineer
+  company: Innova Solutions
+  client: "Client: a US healthcare technology company"
+  start: Nov 2020
+  end: Oct 2023
+  location: Chennai, India
+  highlights:
+    - >-
+      Built GitLab CI/CD platform tooling in Python and Go for teams deploying
+      healthcare applications to AWS and Azure; dependency caching cut build
+      times by 25%.
+    - >-
+      Engineered Kubernetes on AWS EKS: Helm charts, automated Envoy sidecar
+      injection, CNI plugins (Cilium, Calico, Flannel) and TLS certificate
+      management.
+    - >-
+      Built real-time event streaming for alerts and metrics with Kinesis
+      Firehose, Glue and Athena, plus Lambda functions that scale CI runners
+      from job metrics.
+    - >-
+      Integrated Prisma Cloud runtime security across serverless, Kubernetes and
+      batch workloads.
+
+- role: Senior Software Engineer
+  company: Wipro Technologies
+  client: "Clients: Nokia Networks, Capital One UK and US"
+  start: Dec 2011
+  end: Nov 2020
+  location: Chennai, India & Nottingham, UK
+  highlights:
+    - >-
+      Designed a fully automated CI/CD lifecycle for a high-volume
+      customer-facing portal, cutting average deployment time 3x.
+    - >-
+      Built Java (Spring Boot, JMS, JPA) and Python (Flask) services for network
+      monitoring and XML/JSON data integration.
+    - >-
+      Automated OpenStack and Nuage network deployments with Ansible, and
+      migrated CloudFormation templates to Terraform.
+    - >-
+      Led IBM WebSphere MQ and Oracle Fusion Middleware upgrades, and served as
+      the SME for AWS, serverless and microservices.

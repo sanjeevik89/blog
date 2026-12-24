@@ -1,12 +1,18 @@
 # Skills shown in the "About" section of the home page, grouped by area.
-- group: Frontend
-  items: [Angular, TypeScript, JavaScript, Next.js, HTML & CSS]
+- group: AI & LLM
+  items: [LLM applications, RAG, Embeddings, Vector & hybrid search, AI agents & tool use, Model Context Protocol, LangGraph, LangChain, LLM evaluation, Prompt caching]
 
-- group: Backend & data
-  items: [Python, FastAPI, Node.js, Express, MongoDB, MySQL]
+- group: Models & AI tools
+  items: [Azure OpenAI, Anthropic Claude, Amazon Bedrock, Claude Code, GitHub Copilot]
 
-- group: DevOps & platform
-  items: [Docker, Ansible, Linux & Unix shell, Middleware, CI/CD, Vercel]
+- group: Languages
+  items: [Python, Go, Java, JavaScript, C#, SQL, Bash]
 
-- group: Identity & integration
-  items: [Azure AD / MSAL, Microsoft Graph, SharePoint, OpenAPI]
+- group: APIs & data
+  items: [FastAPI, FastMCP, Spring Boot, REST / OpenAPI, OAuth 2.0 / OIDC, MongoDB, Redis, Oracle SQL]
+
+- group: Cloud & infrastructure
+  items: [Azure, AWS, Terraform, Kubernetes, Docker, Helm]
+
+- group: Delivery & observability
+  items: [GitHub Actions, GitLab CI, Ansible, OpenTelemetry, Splunk, Grafana]

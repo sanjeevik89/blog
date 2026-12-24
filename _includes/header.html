@@ -9,6 +9,7 @@
     <nav class="site-nav" aria-label="Main">
       <ul id="nav-links" class="nav-links">
         <li><a href="{{ '/#about' | relative_url }}">About</a></li>
+        {% if site.data.experience.size > 0 %}<li><a href="{{ '/#experience' | relative_url }}">Experience</a></li>{% endif %}
         <li><a href="{{ '/#projects' | relative_url }}">Projects</a></li>
         <li><a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' or page.layout == 'post' or page.url == '/tags/' %} aria-current="page"{% endif %}>Writing</a></li>
         <li><a href="{{ '/#contact' | relative_url }}">Contact</a></li>
