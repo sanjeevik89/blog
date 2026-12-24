@@ -37,7 +37,7 @@ layout: default
 
   {% if site.data.highlights.size > 0 %}
   <div class="container">
-    <ul class="highlights" aria-label="Highlights">
+    <ul class="highlights{% if site.data.highlights.size == 1 %} highlights-single{% endif %}" aria-label="Highlights">
       {% for h in site.data.highlights %}
       <li class="highlight">
         <span class="highlight-value">{{ h.value }}</span>
@@ -73,7 +73,7 @@ layout: default
         </p>
         <p>
           Above all, I'm a problem solver. Whether it's tracing an LLM gateway
-          failure to its root cause or cutting an agent's input tokens by 96%,
+          failure to its root cause or making an LLM agent cheaper to run,
           I like to understand the problem first, fix it properly, and leave
           behind the tests and standards that keep it fixed.
         </p>
@@ -185,7 +185,7 @@ layout: default
     <header class="section-header">
       <p class="section-kicker">Projects</p>
       <h2 id="projects-title" class="section-title">Open-source projects</h2>
-      <p class="section-intro">Side projects and experiments I've built in my own time, from serverless APIs to browser extensions. The source for each is on GitHub.</p>
+      <p class="section-intro">Side projects and experiments I've built in my own time, from a WhatsApp client for the terminal to serverless APIs and browser extensions. The source for each is on GitHub.</p>
     </header>
     <ul class="project-grid">
       {% for project in site.data.projects %}
@@ -200,6 +200,7 @@ layout: default
         <div class="card-links">
           {% if project.repo %}<a href="{{ project.repo }}">{% include icon.html name="github" %} Code<span class="visually-hidden"> for {{ project.name }}</span></a>{% endif %}
           {% if project.demo %}<a href="{{ project.demo }}">{% include icon.html name="external" %} Live demo<span class="visually-hidden"> of {{ project.name }}</span></a>{% endif %}
+          {% if project.post %}<a href="{{ project.post | relative_url }}">{% include icon.html name="arrow-right" %} Write-up<span class="visually-hidden"> about {{ project.name }}</span></a>{% endif %}
         </div>
       </li>
       {% endfor %}

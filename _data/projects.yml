@@ -4,6 +4,16 @@
 #   tech:  short list of technologies (shown as tags)
 #   repo:  GitHub repository URL (optional)
 #   demo:  live demo URL (optional)
+#   post:  path of a blog post about the project, e.g. /my-post/ (optional)
+
+- name: WaTUI
+  description: >-
+    WhatsApp in the terminal, built when WhatsApp Web became too sluggish on my
+    Chromebook: a keyboard-first Go client over a local whatsmeow bridge, with
+    fuzzy search, live updates, quoted replies, media downloads and themes.
+  tech: [Go, Bubble Tea, whatsmeow, SQLite]
+  post: /watui-whatsapp-in-the-terminal/
+  repo: https://github.com/sanjeevik89/watui
 
 - name: PDF Ops API
   description: >-

@@ -1,9 +1,10 @@
-# Headline numbers shown under the hero. Keep to four.
+# Headline cards shown under the hero, in this order (up to four).
+# A single entry is shown as one compact badge.
 - value: 15+ yrs
-  label: building software across healthcare and financial services
-- value: 96%
-  label: fewer full-price input tokens for an LLM agent, via prompt caching
-- value: "92"
-  label: releases of an enterprise MCP server I lead-authored
-- value: 10+
-  label: repositories where I lead design and code review
+  label: of work experience across healthcare and financial services
+- value: Sports
+  label: badminton and snooker
+- value: Community Work
+  label: treasurer of a large housing community
+- value: Languages
+  label: fluent in Tamil and English; I understand Hindi and know basic German
