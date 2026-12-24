@@ -1,0 +1,49 @@
+<svg viewBox="0 0 760 470" role="img" aria-labelledby="ssa-title ssa-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="ssa-title">Semantic search architecture</title>
+<desc id="ssa-desc">An event-driven ingestion pipeline turns the docs site export into enriched, embedded documents in MongoDB Atlas. A serverless search and RAG API serves the docs site, the MCP server and a code agent, using Azure OpenAI for embeddings and answers and MongoDB Atlas for retrieval and the semantic cache.</desc>
+<defs>
+<marker id="ssa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker>
+<marker id="ssa-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead-accent" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="zone" x="10" y="10" width="740" height="160" rx="12"/>
+<text class="zone-label" x="26" y="34">Ingestion · event-driven</text>
+<rect class="box" x="26" y="60" width="150" height="64" rx="10"/>
+<text class="label-title" x="101" y="87" text-anchor="middle">Docs site build</text>
+<text class="label-muted" x="101" y="106" text-anchor="middle">exports content.json</text>
+<rect class="box" x="200" y="60" width="110" height="64" rx="10"/>
+<text class="label-title" x="255" y="87" text-anchor="middle">Blob storage</text>
+<text class="label-muted" x="255" y="106" text-anchor="middle">blob trigger</text>
+<rect class="box" x="334" y="60" width="190" height="64" rx="10"/>
+<text class="label-title" x="429" y="87" text-anchor="middle">Embedding function</text>
+<text class="label-muted" x="429" y="106" text-anchor="middle">queue fan-out · enrich · embed</text>
+<rect class="box" x="560" y="60" width="174" height="64" rx="10"/>
+<text class="label-title" x="647" y="87" text-anchor="middle">Ingestion function</text>
+<text class="label-muted" x="647" y="106" text-anchor="middle">upsert · versioned publish</text>
+<path class="edge" d="M176 92H196" marker-end="url(#ssa-arrow)"/>
+<path class="edge" d="M310 92H330" marker-end="url(#ssa-arrow)"/>
+<path class="edge" d="M524 92H556" marker-end="url(#ssa-arrow)"/>
+<rect class="box" x="334" y="192" width="190" height="70" rx="10"/>
+<text class="label-title" x="429" y="218" text-anchor="middle">Azure OpenAI</text>
+<text class="label-muted" x="429" y="236" text-anchor="middle">text-embedding-3-small</text>
+<text class="label-muted" x="429" y="252" text-anchor="middle">GPT mini · via AI gateway</text>
+<rect class="box-accent" x="560" y="186" width="174" height="96" rx="10"/>
+<text class="label-title" x="647" y="210" text-anchor="middle">MongoDB Atlas</text>
+<text class="label-muted" x="647" y="229" text-anchor="middle">documents + 2 vectors</text>
+<text class="label-muted" x="647" y="246" text-anchor="middle">vector &amp; text indexes</text>
+<text class="label-muted" x="647" y="263" text-anchor="middle">semantic cache</text>
+<path class="edge edge-dashed" d="M429 124V188" marker-end="url(#ssa-arrow)"/>
+<path class="edge-accent" d="M647 124V182" marker-end="url(#ssa-arrow-accent)"/>
+<rect class="zone" x="10" y="300" width="740" height="160" rx="12"/>
+<text class="zone-label" x="26" y="324">Query · serverless API</text>
+<rect class="box" x="26" y="350" width="170" height="74" rx="10"/>
+<text class="label-title" x="111" y="376" text-anchor="middle">Clients</text>
+<text class="label-muted" x="111" y="394" text-anchor="middle">docs site · MCP server</text>
+<text class="label-muted" x="111" y="410" text-anchor="middle">code agent</text>
+<rect class="box" x="334" y="350" width="190" height="74" rx="10"/>
+<text class="label-title" x="429" y="376" text-anchor="middle">Search &amp; RAG API</text>
+<text class="label-muted" x="429" y="394" text-anchor="middle">Azure Functions · Python</text>
+<text class="label-muted" x="429" y="410" text-anchor="middle">vector · fuzzy · hybrid · generate</text>
+<path class="edge" d="M196 387H330" marker-end="url(#ssa-arrow)"/>
+<path class="edge edge-dashed" d="M429 350V266" marker-end="url(#ssa-arrow)"/>
+<path class="edge-accent" d="M524 387H647V286" marker-end="url(#ssa-arrow-accent)"/>
+</svg>
