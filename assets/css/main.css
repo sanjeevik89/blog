@@ -1689,6 +1689,196 @@ figure.highlight:hover .copy-button,
   font-weight: 700;
 }
 
+/* Headline numbers inside a post */
+.prose .stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 1.6em;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.prose .stat-strip li {
+  margin: 0;
+  padding: 16px 20px;
+  border-left: 1px solid var(--border);
+}
+
+.prose .stat-strip li:first-child {
+  border-left: 0;
+}
+
+.prose .stat-strip strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .stat-strip span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* A simple left-to-right flow of boxes, top-to-bottom on small screens */
+.prose .flow {
+  display: flex;
+  align-items: stretch;
+  margin: 0 0 1.6em;
+}
+
+.prose .flow-node {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.prose .flow-node strong {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.prose .flow-node span {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.prose .flow-node-accent {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.prose .flow-link {
+  display: flex;
+  flex: 0 0 116px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.prose .flow-link svg {
+  width: 100%;
+  height: 10px;
+  margin-top: 6px;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Two images side by side, stacked on small screens */
+.prose .figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 1.6em;
+}
+
+.prose .figure-grid figure {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .prose .stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prose .stat-strip li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .prose .stat-strip li:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .prose .figure-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Symptom / cause / fix tables become one card per row */
+  .prose table.bug-table,
+  .prose table.bug-table tbody,
+  .prose table.bug-table tr,
+  .prose table.bug-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .prose table.bug-table thead {
+    display: none;
+  }
+
+  .prose table.bug-table tr {
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .prose table.bug-table td {
+    padding: 8px 14px;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .prose table.bug-table td:first-child {
+    border-top: 0;
+    background: var(--bg-alt);
+  }
+
+  .prose table.bug-table td:nth-child(2)::before,
+  .prose table.bug-table td:nth-child(3)::before {
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+
+  .prose table.bug-table td:nth-child(2)::before {
+    content: "Cause: ";
+  }
+
+  .prose table.bug-table td:nth-child(3)::before {
+    content: "Fix: ";
+  }
+
+  .prose .flow {
+    flex-direction: column;
+  }
+
+  .prose .flow-link {
+    flex-basis: auto;
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .prose .flow-link svg {
+    width: 28px;
+    margin-top: 0;
+    transform: rotate(90deg);
+  }
+}
+
 /* ---------- Motion preferences ---------- */
 
 @media (prefers-reduced-motion: reduce) {
