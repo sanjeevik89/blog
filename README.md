@@ -10,9 +10,12 @@ Source for [sanjeevik89.github.io/blog](https://sanjeevik89.github.io/blog/): a 
 | --- | --- |
 | Name, tagline, bio, email, profile links, résumé link | `_config.yml` |
 | Home page copy (hero and about text) | `index.html` |
+| Headline numbers under the hero | `_data/highlights.yml` |
+| "What I do" focus areas | `_data/focus.yml` |
 | Skills | `_data/skills.yml` |
-| Projects | `_data/projects.yml` |
 | Work experience (section hidden while empty) | `_data/experience.yml` |
+| Education and certifications | `_data/education.yml` |
+| Open-source projects | `_data/projects.yml` |
 | Blog posts | `_posts/YYYY-MM-DD-slug.markdown` |
 | Styles (light and dark themes) | `assets/css/main.css` |
 

@@ -2,6 +2,7 @@
 layout: default
 ---
 {%- assign linkedin = site.social.links | where_exp: "l", "l contains 'linkedin.com'" | first -%}
+{%- assign github = site.social.links | where_exp: "l", "l contains 'github.com'" | first -%}
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-inner">
@@ -10,12 +11,18 @@ layout: default
       <h1 id="hero-title" class="hero-title">{{ site.author.name }}</h1>
       <p class="hero-tagline">{{ site.tagline }}</p>
       <p class="hero-bio">
-        I build web applications end to end, from Angular front ends to Python
-        services and MongoDB, along with the DevOps tooling, middleware and
-        automation that keep them running.
+        I design and build production AI systems: retrieval-augmented
+        generation, hybrid semantic search, LLM agents and Model Context
+        Protocol servers, along with the secure cloud platforms they run on.
+        Fifteen years in, I still start every project the same way: understand
+        the problem first, then solve it properly.
       </p>
       <div class="hero-actions">
+        {% if site.data.experience.size > 0 %}
+        <a class="btn btn-primary" href="#experience">View my experience {% include icon.html name="arrow-right" %}</a>
+        {% else %}
         <a class="btn btn-primary" href="#projects">View my work {% include icon.html name="arrow-right" %}</a>
+        {% endif %}
         <a class="btn btn-secondary" href="{{ '/writing/' | relative_url }}">Read the blog</a>
         {% if site.resume %}<a class="btn btn-secondary" href="{{ site.resume | relative_url }}">Résumé</a>{% endif %}
       </div>
@@ -27,30 +34,47 @@ layout: default
       <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" width="400" height="400" fetchpriority="high">
     </div>
   </div>
+
+  {% if site.data.highlights.size > 0 %}
+  <div class="container">
+    <ul class="highlights" aria-label="Highlights">
+      {% for h in site.data.highlights %}
+      <li class="highlight">
+        <span class="highlight-value">{{ h.value }}</span>
+        <span class="highlight-label">{{ h.label }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
 </section>
 
 <section id="about" class="section section-alt" aria-labelledby="about-title">
   <div class="container about-grid">
     <div>
       <p class="section-kicker">About</p>
-      <h2 id="about-title" class="section-title">Reliable software, front to back</h2>
+      <h2 id="about-title" class="section-title">A problem solver who ships AI to production</h2>
       <div class="about-text">
         <p>
-          I'm a full-stack developer who likes owning a problem from start to
-          finish. On the application side that means Angular and TypeScript
-          front ends, Python and Node.js services, and MongoDB or MySQL
-          underneath.
+          I'm a Senior Software Architect with 15 years of software engineering
+          across healthcare and financial services. Today I lead an AI
+          engineering team at Optum, where we design, build and operate the
+          generative AI services of an enterprise cloud platform-engineering
+          program.
         </p>
         <p>
-          I also bring a strong DevOps and middleware background: automating
-          with the Unix shell and Ansible, packaging with Docker, and
-          integrating with enterprise platforms such as Azure AD, Microsoft
-          Graph and SharePoint.
+          My focus is AI that holds up in production: retrieval-augmented
+          generation and hybrid search, LLM agents that use tools safely, Model
+          Context Protocol servers, and evaluation that measures quality
+          instead of guessing at it. I stay hands-on across the lifecycle,
+          from APIs and distributed services to Terraform, CI/CD, observability
+          and identity-first security on Azure and AWS, in Python, Go and Java.
         </p>
         <p>
-          I'm always learning. This site collects the projects I've built and
-          write-ups of problems I've solved, in the hope they save someone else
-          the time.
+          Above all, I'm a problem solver. Whether it's tracing an LLM gateway
+          failure to its root cause or cutting an agent's input tokens by 96%,
+          I like to understand the problem first, fix it properly, and leave
+          behind the tests and standards that keep it fixed.
         </p>
       </div>
     </div>
@@ -67,30 +91,90 @@ layout: default
   </div>
 </section>
 
-{% if site.data.experience.size > 0 %}
-<section id="experience" class="section" aria-labelledby="experience-title">
+{% if site.data.focus.size > 0 %}
+<section id="focus" class="section" aria-labelledby="focus-title">
   <div class="container">
     <header class="section-header">
-      <p class="section-kicker">Experience</p>
-      <h2 id="experience-title" class="section-title">Where I've worked</h2>
+      <p class="section-kicker">What I do</p>
+      <h2 id="focus-title" class="section-title">AI engineering, end to end</h2>
+      <p class="section-intro">From retrieval design to agents, evaluation and the platform underneath, built to be measured, secured and run.</p>
     </header>
-    <ol class="timeline">
-      {% for job in site.data.experience %}
-      <li class="timeline-item">
-        <p class="timeline-dates">{{ job.start }} &ndash; {{ job.end | default: 'Present' }}</p>
-        <h3 class="timeline-role">
-          {{ job.role }}
-          <span class="timeline-company">&middot; {% if job.url %}<a href="{{ job.url }}">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}</span>
-        </h3>
-        {% if job.summary %}<p class="timeline-summary">{{ job.summary }}</p>{% endif %}
-        {% if job.highlights %}
-        <ul class="timeline-highlights">
-          {% for h in job.highlights %}<li>{{ h }}</li>{% endfor %}
+    <ul class="focus-grid">
+      {% for f in site.data.focus %}
+      <li class="card focus-card">
+        <span class="focus-index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+        <h3 class="card-title">{{ f.title }}</h3>
+        <p class="card-text">{{ f.description }}</p>
+        {% if f.tech %}
+        <ul class="tech-list" aria-label="Technologies">
+          {% for t in f.tech %}<li>{{ t }}</li>{% endfor %}
         </ul>
         {% endif %}
       </li>
       {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if site.data.experience.size > 0 %}
+<section id="experience" class="section section-alt" aria-labelledby="experience-title">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-kicker">Experience</p>
+      <h2 id="experience-title" class="section-title">Where I've worked</h2>
+      <p class="section-intro">From enterprise middleware and CI/CD to Kubernetes platforms and, now, generative AI.</p>
+    </header>
+    <ol class="timeline">
+      {% for job in site.data.experience %}
+      <li class="timeline-item">
+        <article class="timeline-card">
+          <header class="timeline-header">
+            <div>
+              <h3 class="timeline-role">{{ job.role }}</h3>
+              <p class="timeline-company">{{ job.company }}{% if job.client %} <span class="timeline-client">&middot; {{ job.client }}</span>{% endif %}</p>
+            </div>
+            <p class="timeline-meta">
+              <span>{{ job.start }} &ndash; {{ job.end | default: 'Present' }}</span>
+              {% if job.location %}<span>{{ job.location }}</span>{% endif %}
+            </p>
+          </header>
+          {% if job.summary %}<p class="timeline-summary">{{ job.summary }}</p>{% endif %}
+          {% if job.highlights %}
+          <ul class="timeline-highlights">
+            {% for h in job.highlights %}<li>{{ h }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+      </li>
+      {% endfor %}
     </ol>
+
+    {% assign edu = site.data.education %}
+    {% if edu %}
+    <div class="credentials">
+      {% if edu.degrees %}
+      <div class="credential-card">
+        <h3 class="credential-title">Education</h3>
+        <ul>
+          {% for d in edu.degrees %}
+          <li><span class="credential-name">{{ d.name }}</span><span class="credential-meta">{{ d.school }}{% if d.years %} &middot; {{ d.years }}{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if edu.certifications %}
+      <div class="credential-card">
+        <h3 class="credential-title">Certifications &amp; training</h3>
+        <ul>
+          {% for c in edu.certifications %}
+          <li><span class="credential-name">{{ c.name }}</span>{% if c.issuer %}<span class="credential-meta">{{ c.issuer }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
 </section>
 {% endif %}
@@ -99,8 +183,8 @@ layout: default
   <div class="container">
     <header class="section-header">
       <p class="section-kicker">Projects</p>
-      <h2 id="projects-title" class="section-title">Selected work</h2>
-      <p class="section-intro">A few things I've built, from serverless APIs to browser extensions. The source for each is on GitHub.</p>
+      <h2 id="projects-title" class="section-title">Open-source projects</h2>
+      <p class="section-intro">Side projects and experiments I've built in my own time, from serverless APIs to browser extensions. The source for each is on GitHub.</p>
     </header>
     <ul class="project-grid">
       {% for project in site.data.projects %}
@@ -119,7 +203,6 @@ layout: default
       </li>
       {% endfor %}
     </ul>
-    {% assign github = site.social.links | where_exp: "l", "l contains 'github.com'" | first %}
     {% if github %}
     <p class="section-footer"><a class="link-arrow" href="{{ github }}?tab=repositories">More on GitHub {% include icon.html name="arrow-right" %}</a></p>
     {% endif %}
@@ -147,7 +230,7 @@ layout: default
     <div class="contact-card">
       <p class="section-kicker">Contact</p>
       <h2 id="contact-title" class="section-title">Let's talk</h2>
-      <p class="section-intro">Whether it's a role, a collaboration or a question about one of my posts, I'd be glad to hear from you.</p>
+      <p class="section-intro">Whether it's an AI architecture problem, a role, or a question about one of my posts, I'd be glad to hear from you.</p>
       <div class="contact-actions">
         <a class="btn btn-primary" href="mailto:{{ site.author.email }}">{% include icon.html name="email" %} Email me</a>
         {% if linkedin %}<a class="btn btn-secondary" href="{{ linkedin }}">{% include icon.html name="linkedin" %} Connect on LinkedIn</a>{% endif %}

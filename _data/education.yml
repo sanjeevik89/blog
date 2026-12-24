@@ -1,0 +1,15 @@
+# Shown under the experience timeline.
+degrees:
+  - name: B.Tech, Information Technology
+    school: Jerusalem College of Engineering (Anna University), Chennai
+    years: 2007 – 2011
+
+certifications:
+  - name: GitHub Certified, Basic & Advanced
+    issuer: ClearVision
+  - name: AWS Developer Associate
+    issuer: Udemy
+  - name: Google Cloud Platform Foundation
+    issuer: Coursera
+  - name: DevOps Professional
+    issuer: Wipro
