@@ -1,0 +1,12 @@
+# Skills shown in the "About" section of the home page, grouped by area.
+- group: Frontend
+  items: [Angular, TypeScript, JavaScript, Next.js, HTML & CSS]
+
+- group: Backend & data
+  items: [Python, FastAPI, Node.js, Express, MongoDB, MySQL]
+
+- group: DevOps & platform
+  items: [Docker, Ansible, Linux & Unix shell, Middleware, CI/CD, Vercel]
+
+- group: Identity & integration
+  items: [Azure AD / MSAL, Microsoft Graph, SharePoint, OpenAPI]

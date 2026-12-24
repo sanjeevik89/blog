@@ -1,19 +1,157 @@
 ---
-layout: main
+layout: default
 ---
-{% for post in paginator.posts %}
-<article class="post">
-  {% if post.img %}
-    <a class="post-thumbnail" style="background-image: url('{{ "assets/img/" | relative_url | append: post.img }}')" href="{{post.url | relative_url}}"></a>
-  {% else %}
-  {% endif %}
-  <div class="post-content">
-    <h2 class="post-title"><a href="{{post.url | relative_url}}">{{post.title}}</a></h2>
-    <p>{{ post.content | strip_html | truncatewords: 15 }}</p>
-    <span class="post-date">{{post.date | date: '%Y, %b %d'}}&nbsp;&nbsp;&nbsp;—&nbsp;</span>
-    <span class="post-words">{% capture words %}{{ post.content | number_of_words }}{% endcapture %}{% unless words contains "-" %}{{ words | plus: 250 | divided_by: 250 | append: " minute read" }}{% endunless %}</span>
-  </div>
-</article>
-{% endfor %}
+{%- assign linkedin = site.social.links | where_exp: "l", "l contains 'linkedin.com'" | first -%}
 
-{% include pagination.html %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="hero-kicker">Hello, I'm</p>
+      <h1 id="hero-title" class="hero-title">{{ site.author.name }}</h1>
+      <p class="hero-tagline">{{ site.tagline }}</p>
+      <p class="hero-bio">
+        I build web applications end to end, from Angular front ends to Python
+        services and MongoDB, along with the DevOps tooling, middleware and
+        automation that keep them running.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View my work {% include icon.html name="arrow-right" %}</a>
+        <a class="btn btn-secondary" href="{{ '/writing/' | relative_url }}">Read the blog</a>
+        {% if site.resume %}<a class="btn btn-secondary" href="{{ site.resume | relative_url }}">Résumé</a>{% endif %}
+      </div>
+      <ul class="social-links hero-social" aria-label="Profiles">
+        {% include social-links.html email=true %}
+      </ul>
+    </div>
+    <div class="hero-portrait">
+      <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" width="400" height="400" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section section-alt" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div>
+      <p class="section-kicker">About</p>
+      <h2 id="about-title" class="section-title">Reliable software, front to back</h2>
+      <div class="about-text">
+        <p>
+          I'm a full-stack developer who likes owning a problem from start to
+          finish. On the application side that means Angular and TypeScript
+          front ends, Python and Node.js services, and MongoDB or MySQL
+          underneath.
+        </p>
+        <p>
+          I also bring a strong DevOps and middleware background: automating
+          with the Unix shell and Ansible, packaging with Docker, and
+          integrating with enterprise platforms such as Azure AD, Microsoft
+          Graph and SharePoint.
+        </p>
+        <p>
+          I'm always learning. This site collects the projects I've built and
+          write-ups of problems I've solved, in the hope they save someone else
+          the time.
+        </p>
+      </div>
+    </div>
+    <div class="skill-groups" aria-label="Skills">
+      {% for group in site.data.skills %}
+      <div class="skill-group">
+        <h3 class="skill-group-title">{{ group.group }}</h3>
+        <ul class="chips">
+          {% for item in group.items %}<li class="chip">{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if site.data.experience.size > 0 %}
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-kicker">Experience</p>
+      <h2 id="experience-title" class="section-title">Where I've worked</h2>
+    </header>
+    <ol class="timeline">
+      {% for job in site.data.experience %}
+      <li class="timeline-item">
+        <p class="timeline-dates">{{ job.start }} &ndash; {{ job.end | default: 'Present' }}</p>
+        <h3 class="timeline-role">
+          {{ job.role }}
+          <span class="timeline-company">&middot; {% if job.url %}<a href="{{ job.url }}">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}</span>
+        </h3>
+        {% if job.summary %}<p class="timeline-summary">{{ job.summary }}</p>{% endif %}
+        {% if job.highlights %}
+        <ul class="timeline-highlights">
+          {% for h in job.highlights %}<li>{{ h }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-kicker">Projects</p>
+      <h2 id="projects-title" class="section-title">Selected work</h2>
+      <p class="section-intro">A few things I've built, from serverless APIs to browser extensions. The source for each is on GitHub.</p>
+    </header>
+    <ul class="project-grid">
+      {% for project in site.data.projects %}
+      <li class="card project-card">
+        <h3 class="card-title">{{ project.name }}</h3>
+        <p class="card-text">{{ project.description }}</p>
+        {% if project.tech %}
+        <ul class="tech-list" aria-label="Technologies">
+          {% for t in project.tech %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <div class="card-links">
+          {% if project.repo %}<a href="{{ project.repo }}">{% include icon.html name="github" %} Code<span class="visually-hidden"> for {{ project.name }}</span></a>{% endif %}
+          {% if project.demo %}<a href="{{ project.demo }}">{% include icon.html name="external" %} Live demo<span class="visually-hidden"> of {{ project.name }}</span></a>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% assign github = site.social.links | where_exp: "l", "l contains 'github.com'" | first %}
+    {% if github %}
+    <p class="section-footer"><a class="link-arrow" href="{{ github }}?tab=repositories">More on GitHub {% include icon.html name="arrow-right" %}</a></p>
+    {% endif %}
+  </div>
+</section>
+
+{% if site.posts.size > 0 %}
+<section id="writing" class="section section-alt" aria-labelledby="writing-title">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-kicker">Writing</p>
+      <h2 id="writing-title" class="section-title">Latest posts</h2>
+      <p class="section-intro">Notes and write-ups from real problems I've worked through.</p>
+    </header>
+    <ul class="post-list">
+      {% for post in site.posts limit: 3 %}{% include post-item.html post=post %}{% endfor %}
+    </ul>
+    <p class="section-footer"><a class="link-arrow" href="{{ '/writing/' | relative_url }}">All posts {% include icon.html name="arrow-right" %}</a></p>
+  </div>
+</section>
+{% endif %}
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-card">
+      <p class="section-kicker">Contact</p>
+      <h2 id="contact-title" class="section-title">Let's talk</h2>
+      <p class="section-intro">Whether it's a role, a collaboration or a question about one of my posts, I'd be glad to hear from you.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:{{ site.author.email }}">{% include icon.html name="email" %} Email me</a>
+        {% if linkedin %}<a class="btn btn-secondary" href="{{ linkedin }}">{% include icon.html name="linkedin" %} Connect on LinkedIn</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang | default: 'en' }}">
 {% include head.html %}
 <body>
-{% include javascripts.html %}
-  <div class="wrapper">
+  {% include header.html %}
+  <main id="main" class="site-main" tabindex="-1">
     {{ content }}
-  </div>
-
+  </main>
+  {% include footer.html %}
 </body>
 </html>

@@ -1,0 +1,16 @@
+# Work history shown as a timeline on the home page, most recent first.
+# The "Experience" section stays hidden until this list has at least one entry.
+#
+# Example entry (remove the leading "# " to use it):
+#
+# - role: Senior Software Engineer
+#   company: Example Corp
+#   url: https://example.com
+#   start: 2021
+#   end: Present
+#   summary: >-
+#     One or two sentences on the scope of the role and the impact you had.
+#   highlights:
+#     - Built X that did Y for Z users
+#     - Led the migration from A to B
+[]

@@ -1,36 +1,84 @@
-title: Hello, world! I'm Sanjeevi Kumar
-description: > # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-permalink: ':title/'
-baseurl: "/blog" # the subpath of your site, e.g. /blog
-# If deploying to a subdirectory, replace with your GitHub Pages URL (e.g., https://yourusername.github.io/my-jekyll-site) 
-# If deploying to the root of your username's page, replace with "https://yourusername.github.io".
-url: "https://sanjeevik89.github.io/blog" 
+# ---------------------------------------------------------------------------
+# Site identity
+# ---------------------------------------------------------------------------
+title: Sanjeevi Kumar
+tagline: Full-stack developer & DevOps engineer
+description: >-
+  Portfolio and engineering notes of Sanjeevi Kumar, a full-stack developer
+  working with Angular, Python and MongoDB, with hands-on DevOps, middleware
+  and Unix shell experience.
+lang: en
 
-# Author Settings
-author: Sanjeevi Kumar # add your name
-author-img: sanjeevi_400x400.jpg # add your photo
-about-author: I am a full stack developer with experience in Angular, Python & MongoDB. I am also an experienced in DevOps, Middleware and Unix Shell development. Always hungry to keep learning. # add description
-social-github: sanjeevik89 # add your Github handle
-social-linkedin: sanjeevi-kumar # add your Linkedin handle
-social-email: sanjeevik89@gmail.com # add your Email address
+# The site is served from https://sanjeevik89.github.io/blog/
+# Keep `url` as the bare host and put the subpath in `baseurl`, otherwise
+# absolute links come out as /blog/blog/.
+url: "https://sanjeevik89.github.io"
+baseurl: "/blog"
+permalink: /:title/
 
-# # Disqus
-# discus-identifier: mr-brown # add your discus identifier
+# ---------------------------------------------------------------------------
+# Author and contact details (used by the home page, footer and SEO tags)
+# ---------------------------------------------------------------------------
+author:
+  name: Sanjeevi Kumar
+  avatar: /assets/img/sanjeevi_400x400.jpg
+  email: sanjeevik89@gmail.com
+  bio: >-
+    Full-stack developer working across Angular, Python and MongoDB, with a
+    strong DevOps, middleware and Unix shell background. Always learning.
 
-# # Tracker
-# analytics: # Google Analytics
+# Profile links. Shown as icons in the header, hero and footer, and published
+# as `sameAs` structured data for search engines. Icons are picked by domain
+# (github.com, linkedin.com, mastodon.*).
+social:
+  name: Sanjeevi Kumar
+  links:
+    - https://github.com/sanjeevik89
+    - https://www.linkedin.com/in/sanjeevi-kumar
+    - https://mastodon.social/@sanjeevikumar
 
-# Build Settings
+# Optional: link a PDF résumé from the hero, e.g. /assets/Sanjeevi-Kumar-Resume.pdf
+resume:
+
+# Default social-share image for pages that do not set their own `image`.
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/img/sanjeevi_400x400.jpg
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# ---------------------------------------------------------------------------
+# Build settings (every plugin here is supported by GitHub Pages)
+# ---------------------------------------------------------------------------
+# All layouts live in this repo; stop GitHub Pages adding its default Primer theme.
+theme: null
+
 markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  auto_ids: true
+
 plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
   - jekyll-sitemap
-  - jekyll-paginate
-  - jemoji
 
-paginate: 8
-paginate_path: "/page/:num"
+feed:
+  path: feed.xml
 
-exclude: ["node_modules", "gulpfile.js", "package.json", "yarn.lock"]
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - .devcontainer
+  - vendor
+  - node_modules

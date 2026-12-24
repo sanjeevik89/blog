@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}. Built with Jekyll and hosted on GitHub Pages.</p>
+    <ul class="social-links" aria-label="Profiles">
+      {% include social-links.html email=true rss=true %}
+    </ul>
+  </div>
+</footer>

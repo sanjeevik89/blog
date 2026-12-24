@@ -1,0 +1,51 @@
+# Projects shown on the home page, in this order.
+#   name:  card title
+#   description: one or two sentences on what it does and why it is interesting
+#   tech:  short list of technologies (shown as tags)
+#   repo:  GitHub repository URL (optional)
+#   demo:  live demo URL (optional)
+
+- name: PDF Ops API
+  description: >-
+    Serverless FastAPI service that unlocks password-protected PDFs, compresses
+    PDFs and merges images into a single multi-page PDF. Deployed as a Vercel
+    function, with pytest coverage for every endpoint.
+  tech: [Python, FastAPI, Vercel, pytest]
+  repo: https://github.com/sanjeevik89/py-pdf-ops
+  demo: https://sanjeevi-pdf-ops.vercel.app/
+
+- name: Petrol Price India widget
+  description: >-
+    iOS home-screen widget, built with Scriptable, that fetches today's petrol
+    price for any Indian city you pass in.
+  tech: [JavaScript, Scriptable, iOS widgets]
+  repo: https://github.com/sanjeevik89/petrol-price-india
+
+- name: OpenAPI 3 request validation
+  description: >-
+    Express API that validates every request against an OpenAPI 3
+    specification with express-openapi-validator and serves interactive
+    Swagger UI docs.
+  tech: [Node.js, Express, OpenAPI, Swagger UI]
+  repo: https://github.com/sanjeevik89/NodeJS-OpenAPI-3.0
+
+- name: Block Explorer Lite
+  description: >-
+    Next.js dashboard for a local Hardhat blockchain: latest blocks,
+    transaction details and a live connection indicator.
+  tech: [TypeScript, Next.js, Hardhat, Tailwind CSS]
+  repo: https://github.com/sanjeevik89/hardhat-blockchain-example
+
+- name: Tab Organizer
+  description: >-
+    Chrome extension (Manifest V3) that sorts open tabs into predefined tab
+    groups from a single popup.
+  tech: [JavaScript, Chrome Extensions, Manifest V3]
+  repo: https://github.com/sanjeevik89/chrome-extension-tab-organizer
+
+- name: Ansible playbooks
+  description: >-
+    Ansible automation, including a playbook that converts HJSON files to
+    JSON with a small Python helper.
+  tech: [Ansible, Python, YAML]
+  repo: https://github.com/sanjeevik89/ansible-files

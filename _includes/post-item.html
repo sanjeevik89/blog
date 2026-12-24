@@ -1,0 +1,10 @@
+{%- assign p = include.post -%}
+<li class="post-item">
+  <a class="post-item-link" href="{{ p.url | relative_url }}">
+    <time class="post-item-date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%b %-d, %Y' }}</time>
+    <div class="post-item-body">
+      <h3 class="post-item-title">{{ p.title }}</h3>
+      <p class="post-item-excerpt">{% if p.description %}{{ p.description }}{% else %}{{ p.excerpt | strip_html | normalize_whitespace | truncatewords: 32 }}{% endif %}</p>
+    </div>
+  </a>
+</li>
