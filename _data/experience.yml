@@ -5,22 +5,22 @@
 #   summary: optional one-line description of the role
 #   highlights: bullet points (keep each to one or two lines)
 
-- role: Senior Software Architect — Lead, Dojo360 AI
-  company: Optum (UnitedHealth Group)
+- role: Senior Software Architect — AI Engineering Lead
+  company: Global healthcare company
   start: Nov 2023
   end: Present
   location: Chennai, India
   summary: >-
-    Lead the AI engineering team that owns every AI service in Dojo360, Optum's
-    enterprise cloud platform-engineering program, while remaining a primary
-    contributor to its production code.
+    Lead the AI engineering team that owns every AI service in an enterprise
+    cloud platform-engineering program, while remaining a primary contributor
+    to its production code.
   highlights:
     - >-
       Architected the program's RAG knowledge platform on Azure: an event-driven
       embedding and LLM-enrichment pipeline feeding MongoDB Atlas Vector Search,
       behind a FastAPI search and RAG API with vector, fuzzy and hybrid modes.
     - >-
-      Primary author of the Dojo360 MCP server (92 releases), published in the
+      Primary author of the program's MCP server (92 releases), published in the
       enterprise MCP registry and used org-wide from Claude, VS Code and custom
       agents.
     - >-
@@ -32,8 +32,8 @@
       evaluation framework: Hit@k, MRR, nDCG, citation precision and LLM-judged
       groundedness, with release thresholds.
     - >-
-      Created the LangGraph multi-agent Code Agent service behind the enterprise
-      Cloud Migration Assistant, with OAuth, lifecycle events and dev→qa→prd
+      Created a LangGraph multi-agent coding service behind an enterprise
+      cloud-migration assistant, with OAuth, lifecycle events and dev→qa→prd
       promotion.
     - >-
       Lead design and code review across 10+ repositories and set the team's
